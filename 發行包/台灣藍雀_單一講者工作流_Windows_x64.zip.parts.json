@@ -1,0 +1,32 @@
+﻿{
+    "file":  "台灣藍雀_單一講者工作流_Windows_x64.zip",
+    "size":  10324006465,
+    "part_size":  1992294400,
+    "sha256":  "4864a957d3c5e51b4b355be6df8cb3983b0e476af6194e0b5babe2ee5e9b12b8",
+    "parts":  [
+                  {
+                      "name":  "台灣藍雀_單一講者工作流_Windows_x64.zip.part001",
+                      "size":  1992294400
+                  },
+                  {
+                      "name":  "台灣藍雀_單一講者工作流_Windows_x64.zip.part002",
+                      "size":  1992294400
+                  },
+                  {
+                      "name":  "台灣藍雀_單一講者工作流_Windows_x64.zip.part003",
+                      "size":  1992294400
+                  },
+                  {
+                      "name":  "台灣藍雀_單一講者工作流_Windows_x64.zip.part004",
+                      "size":  1992294400
+                  },
+                  {
+                      "name":  "台灣藍雀_單一講者工作流_Windows_x64.zip.part005",
+                      "size":  1992294400
+                  },
+                  {
+                      "name":  "台灣藍雀_單一講者工作流_Windows_x64.zip.part006",
+                      "size":  362534465
+                  }
+              ]
+}

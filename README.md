@@ -25,12 +25,25 @@
    git clone https://github.com/JingLunHuang/sound_model.git
    ```
    > LFS 物件約 20 GB。若只要程式碼，可用 `GIT_LFS_SKIP_SMUDGE=1 git clone …` 跳過大檔。
-2. 準備 Python 3.10–3.12 虛擬環境，安裝底座：
+2. **還原超過 LFS 單檔上限的大檔**（GitHub LFS 拒收單檔 >2 GB，故以下兩檔以分割檔存放）：
+
+   | 原檔 | 大小 | 分割檔 |
+   | --- | --- | --- |
+   | `voice_model/base/pytorch_model.bin` | 7.4 GB | `.part001`–`.part004` |
+   | `發行包/台灣藍雀_單一講者工作流_Windows_x64.zip` | 9.8 GB | `.part001`–`.part006` |
+
+   ```powershell
+   .\tools\split-join.ps1 -Action join-all
+   ```
+   合併後會以 SHA256 驗證完整性；原檔已存在且大小相符時自動略過。
+   > 底座權重也可改從 [Hugging Face](https://huggingface.co/OpenFormosa/BlueMagpie-TTS) 下載，兩者內容相同。
+
+3. 準備 Python 3.10–3.12 虛擬環境，安裝底座：
    ```powershell
    python -m venv venv
    .\venv\Scripts\python.exe -m pip install -e .\BlueMagpie-TTS
    ```
-3. 雙擊 `開始使用.cmd`，或在 `workflow/` 內用 PowerShell：
+4. 雙擊 `開始使用.cmd`，或在 `workflow/` 內用 PowerShell：
    ```powershell
    .\workflow.ps1 speak --profile 'Agent主講者' --script '.\講稿\科技時代的主人.txt'
    ```

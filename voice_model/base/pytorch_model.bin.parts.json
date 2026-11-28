@@ -1,0 +1,24 @@
+﻿{
+    "file":  "pytorch_model.bin",
+    "size":  7800079543,
+    "part_size":  1992294400,
+    "sha256":  "075a553b0981ca0ce8fe77bd9f802fe253bdf0e9f17fbc88fc2b8ae74ad11d3f",
+    "parts":  [
+                  {
+                      "name":  "pytorch_model.bin.part001",
+                      "size":  1992294400
+                  },
+                  {
+                      "name":  "pytorch_model.bin.part002",
+                      "size":  1992294400
+                  },
+                  {
+                      "name":  "pytorch_model.bin.part003",
+                      "size":  1992294400
+                  },
+                  {
+                      "name":  "pytorch_model.bin.part004",
+                      "size":  1823196343
+                  }
+              ]
+}

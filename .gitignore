@@ -21,6 +21,12 @@ logs/
 # 內層 Git 目錄備份（保留本機，不納入版本控制）
 .git-upstream-backup/
 
+# 超過 GitHub LFS 單檔 2GB 上限：只提交分割檔與清單，原檔留在本機
+# 下載後執行 .\tools\split-join.ps1 join-all 還原
+voice_model/base/pytorch_model.bin
+發行包/台灣藍雀_單一講者工作流_Windows_x64.zip
+*.joining
+
 # 編輯器與作業系統
 .DS_Store
 Thumbs.db
