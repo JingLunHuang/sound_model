@@ -1,0 +1,689 @@
+{
+  "schema": 1,
+  "base_model": "OpenFormosa/BlueMagpie-TTS",
+  "source": {
+    "path": "D:\\sound_model\\Agent的自主规划与工具开发.mp4",
+    "sha256": "bfcdd834b3fd4074cb09648d7400de932ee06acd6c4d892fe044313a60d5e454",
+    "audio_track": 0,
+    "speaker_at_s": 7184.0,
+    "duration_s": 10725.274375
+  },
+  "voice_windows": 93,
+  "fit_intervals": [
+    {
+      "start_s": 702,
+      "end_s": 708.0,
+      "quality": 1.0363333333333333,
+      "speaker_anchor": false,
+      "similarity": 0.9781488180160522
+    },
+    {
+      "start_s": 852,
+      "end_s": 858.0,
+      "quality": 1.1163333333333334,
+      "speaker_anchor": false,
+      "similarity": 0.952309250831604
+    },
+    {
+      "start_s": 918,
+      "end_s": 924.0,
+      "quality": 1.0683333333333334,
+      "speaker_anchor": false,
+      "similarity": 0.951461911201477
+    },
+    {
+      "start_s": 978,
+      "end_s": 984.0,
+      "quality": 1.0123333333333333,
+      "speaker_anchor": false,
+      "similarity": 0.9394981861114502
+    },
+    {
+      "start_s": 1146,
+      "end_s": 1152.0,
+      "quality": 1.08901292292277,
+      "speaker_anchor": false,
+      "similarity": 0.9527187943458557
+    },
+    {
+      "start_s": 1542,
+      "end_s": 1548.0,
+      "quality": 1.0416666666666667,
+      "speaker_anchor": false,
+      "similarity": 0.9421018958091736
+    },
+    {
+      "start_s": 1566,
+      "end_s": 1572.0,
+      "quality": 1.007,
+      "speaker_anchor": false,
+      "similarity": 0.9377470016479492
+    },
+    {
+      "start_s": 1698,
+      "end_s": 1704.0,
+      "quality": 0.9723333333333333,
+      "speaker_anchor": false,
+      "similarity": 0.9473834037780762
+    },
+    {
+      "start_s": 1824,
+      "end_s": 1830.0,
+      "quality": 1.079,
+      "speaker_anchor": false,
+      "similarity": 0.9544085264205933
+    },
+    {
+      "start_s": 1926,
+      "end_s": 1932.0,
+      "quality": 1.023572673479716,
+      "speaker_anchor": false,
+      "similarity": 0.9607236981391907
+    },
+    {
+      "start_s": 2088,
+      "end_s": 2094.0,
+      "quality": 1.0043333333333333,
+      "speaker_anchor": false,
+      "similarity": 0.9361861944198608
+    },
+    {
+      "start_s": 2130,
+      "end_s": 2136.0,
+      "quality": 1.0416666666666667,
+      "speaker_anchor": false,
+      "similarity": 0.9430404901504517
+    },
+    {
+      "start_s": 2166,
+      "end_s": 2172.0,
+      "quality": 1.0443333333333333,
+      "speaker_anchor": false,
+      "similarity": 0.9426078796386719
+    },
+    {
+      "start_s": 2238,
+      "end_s": 2244.0,
+      "quality": 1.0043333333333333,
+      "speaker_anchor": false,
+      "similarity": 0.946631133556366
+    },
+    {
+      "start_s": 2334,
+      "end_s": 2340.0,
+      "quality": 1.0576666666666668,
+      "speaker_anchor": false,
+      "similarity": 0.9452418088912964
+    },
+    {
+      "start_s": 2340,
+      "end_s": 2346.0,
+      "quality": 1.0256666666666667,
+      "speaker_anchor": false,
+      "similarity": 0.9518756866455078
+    },
+    {
+      "start_s": 2460,
+      "end_s": 2466.0,
+      "quality": 1.0416666666666667,
+      "speaker_anchor": false,
+      "similarity": 0.9334578514099121
+    },
+    {
+      "start_s": 2514,
+      "end_s": 2520.0,
+      "quality": 0.9563333333333333,
+      "speaker_anchor": false,
+      "similarity": 0.9404075145721436
+    },
+    {
+      "start_s": 2634,
+      "end_s": 2640.0,
+      "quality": 1.0203333333333333,
+      "speaker_anchor": false,
+      "similarity": 0.9352250099182129
+    },
+    {
+      "start_s": 2652,
+      "end_s": 2658.0,
+      "quality": 1.039,
+      "speaker_anchor": false,
+      "similarity": 0.9436172842979431
+    },
+    {
+      "start_s": 3018,
+      "end_s": 3024.0,
+      "quality": 1.0443333333333333,
+      "speaker_anchor": false,
+      "similarity": 0.9580094814300537
+    },
+    {
+      "start_s": 3036,
+      "end_s": 3042.0,
+      "quality": 1.0736666666666665,
+      "speaker_anchor": false,
+      "similarity": 0.9589287638664246
+    },
+    {
+      "start_s": 3120,
+      "end_s": 3126.0,
+      "quality": 0.9830000000000001,
+      "speaker_anchor": false,
+      "similarity": 0.9579195380210876
+    },
+    {
+      "start_s": 3168,
+      "end_s": 3174.0,
+      "quality": 1.047,
+      "speaker_anchor": false,
+      "similarity": 0.9732579588890076
+    },
+    {
+      "start_s": 3234,
+      "end_s": 3240.0,
+      "quality": 1.111,
+      "speaker_anchor": false,
+      "similarity": 0.9524468183517456
+    },
+    {
+      "start_s": 3312,
+      "end_s": 3318.0,
+      "quality": 1.047,
+      "speaker_anchor": false,
+      "similarity": 0.957685649394989
+    },
+    {
+      "start_s": 3324,
+      "end_s": 3330.0,
+      "quality": 0.9936666666666667,
+      "speaker_anchor": false,
+      "similarity": 0.9481432437896729
+    },
+    {
+      "start_s": 3462,
+      "end_s": 3468.0,
+      "quality": 1.0203333333333333,
+      "speaker_anchor": false,
+      "similarity": 0.9322969317436218
+    },
+    {
+      "start_s": 3468,
+      "end_s": 3474.0,
+      "quality": 0.9909999999999999,
+      "speaker_anchor": false,
+      "similarity": 0.9498603940010071
+    },
+    {
+      "start_s": 3552,
+      "end_s": 3558.0,
+      "quality": 0.9670000000000001,
+      "speaker_anchor": false,
+      "similarity": 0.9340964555740356
+    },
+    {
+      "start_s": 3558,
+      "end_s": 3564.0,
+      "quality": 0.887,
+      "speaker_anchor": false,
+      "similarity": 0.9450690746307373
+    },
+    {
+      "start_s": 3690,
+      "end_s": 3696.0,
+      "quality": 1.0416666666666667,
+      "speaker_anchor": false,
+      "similarity": 0.9395486116409302
+    },
+    {
+      "start_s": 3756,
+      "end_s": 3762.0,
+      "quality": 1.0603333333333333,
+      "speaker_anchor": false,
+      "similarity": 0.9652708768844604
+    },
+    {
+      "start_s": 3912,
+      "end_s": 3918.0,
+      "quality": 1.015,
+      "speaker_anchor": false,
+      "similarity": 0.9662349224090576
+    },
+    {
+      "start_s": 3936,
+      "end_s": 3942.0,
+      "quality": 1.0043333333333333,
+      "speaker_anchor": false,
+      "similarity": 0.968627393245697
+    },
+    {
+      "start_s": 4086,
+      "end_s": 4092.0,
+      "quality": 1.0043333333333333,
+      "speaker_anchor": false,
+      "similarity": 0.9477442502975464
+    },
+    {
+      "start_s": 4152,
+      "end_s": 4158.0,
+      "quality": 1.0336666666666667,
+      "speaker_anchor": false,
+      "similarity": 0.957112729549408
+    },
+    {
+      "start_s": 4584,
+      "end_s": 4590.0,
+      "quality": 1.0523333333333333,
+      "speaker_anchor": false,
+      "similarity": 0.9686995148658752
+    },
+    {
+      "start_s": 4596,
+      "end_s": 4602.0,
+      "quality": 1.0576666666666668,
+      "speaker_anchor": false,
+      "similarity": 0.9602712988853455
+    },
+    {
+      "start_s": 4674,
+      "end_s": 4680.0,
+      "quality": 0.895,
+      "speaker_anchor": false,
+      "similarity": 0.954276442527771
+    },
+    {
+      "start_s": 4680,
+      "end_s": 4686.0,
+      "quality": 0.9776666666666667,
+      "speaker_anchor": false,
+      "similarity": 0.9368783235549927
+    },
+    {
+      "start_s": 4782,
+      "end_s": 4788.0,
+      "quality": 1.079,
+      "speaker_anchor": false,
+      "similarity": 0.9499815702438354
+    },
+    {
+      "start_s": 4860,
+      "end_s": 4866.0,
+      "quality": 1.0096666666666667,
+      "speaker_anchor": false,
+      "similarity": 0.9702776074409485
+    },
+    {
+      "start_s": 4902,
+      "end_s": 4908.0,
+      "quality": 1.0203333333333333,
+      "speaker_anchor": false,
+      "similarity": 0.9521622657775879
+    },
+    {
+      "start_s": 5082,
+      "end_s": 5088.0,
+      "quality": 1.065376283009847,
+      "speaker_anchor": false,
+      "similarity": 0.9463050365447998
+    },
+    {
+      "start_s": 5094,
+      "end_s": 5100.0,
+      "quality": 1.0816666666666666,
+      "speaker_anchor": false,
+      "similarity": 0.9384564757347107
+    },
+    {
+      "start_s": 5148,
+      "end_s": 5154.0,
+      "quality": 0.9989999999999999,
+      "speaker_anchor": false,
+      "similarity": 0.9484894871711731
+    },
+    {
+      "start_s": 5304,
+      "end_s": 5310.0,
+      "quality": 0.9803333333333333,
+      "speaker_anchor": false,
+      "similarity": 0.9447647333145142
+    },
+    {
+      "start_s": 5502,
+      "end_s": 5508.0,
+      "quality": 0.9830000000000001,
+      "speaker_anchor": false,
+      "similarity": 0.9489212036132812
+    },
+    {
+      "start_s": 5544,
+      "end_s": 5550.0,
+      "quality": 1.0256666666666667,
+      "speaker_anchor": false,
+      "similarity": 0.9485706090927124
+    },
+    {
+      "start_s": 5628,
+      "end_s": 5634.0,
+      "quality": 1.0896666666666666,
+      "speaker_anchor": false,
+      "similarity": 0.9362426996231079
+    },
+    {
+      "start_s": 6018,
+      "end_s": 6024.0,
+      "quality": 1.0416666666666667,
+      "speaker_anchor": false,
+      "similarity": 0.9480061531066895
+    },
+    {
+      "start_s": 6078,
+      "end_s": 6084.0,
+      "quality": 1.0891461035410563,
+      "speaker_anchor": false,
+      "similarity": 0.9533056616783142
+    },
+    {
+      "start_s": 6150,
+      "end_s": 6156.0,
+      "quality": 1.0256666666666667,
+      "speaker_anchor": false,
+      "similarity": 0.9354985952377319
+    },
+    {
+      "start_s": 6156,
+      "end_s": 6162.0,
+      "quality": 0.9989999999999999,
+      "speaker_anchor": false,
+      "similarity": 0.9539842009544373
+    },
+    {
+      "start_s": 6234,
+      "end_s": 6240.0,
+      "quality": 0.9296666666666666,
+      "speaker_anchor": false,
+      "similarity": 0.9607583284378052
+    },
+    {
+      "start_s": 6270,
+      "end_s": 6276.0,
+      "quality": 1.0043333333333333,
+      "speaker_anchor": false,
+      "similarity": 0.9521872401237488
+    },
+    {
+      "start_s": 6354,
+      "end_s": 6360.0,
+      "quality": 1.023,
+      "speaker_anchor": false,
+      "similarity": 0.9763594269752502
+    },
+    {
+      "start_s": 6456,
+      "end_s": 6462.0,
+      "quality": 1.071,
+      "speaker_anchor": false,
+      "similarity": 0.9575719833374023
+    },
+    {
+      "start_s": 6486,
+      "end_s": 6492.0,
+      "quality": 0.9883333333333333,
+      "speaker_anchor": false,
+      "similarity": 0.952285647392273
+    },
+    {
+      "start_s": 6558,
+      "end_s": 6564.0,
+      "quality": 1.063,
+      "speaker_anchor": false,
+      "similarity": 0.9461766481399536
+    },
+    {
+      "start_s": 6624,
+      "end_s": 6630.0,
+      "quality": 1.0947185883522033,
+      "speaker_anchor": false,
+      "similarity": 0.9661979675292969
+    },
+    {
+      "start_s": 6912,
+      "end_s": 6918.0,
+      "quality": 1.0496666666666667,
+      "speaker_anchor": false,
+      "similarity": 0.9344462752342224
+    },
+    {
+      "start_s": 7008,
+      "end_s": 7014.0,
+      "quality": 1.0203333333333333,
+      "speaker_anchor": false,
+      "similarity": 0.9627583026885986
+    },
+    {
+      "start_s": 7086,
+      "end_s": 7092.0,
+      "quality": 1.0416666666666667,
+      "speaker_anchor": false,
+      "similarity": 0.9710532426834106
+    },
+    {
+      "start_s": 7182,
+      "end_s": 7188.0,
+      "quality": 0.9936666666666667,
+      "speaker_anchor": true,
+      "similarity": 0.9869213700294495
+    },
+    {
+      "start_s": 7590,
+      "end_s": 7596.0,
+      "quality": 0.9856666666666667,
+      "speaker_anchor": false,
+      "similarity": 0.9586213827133179
+    },
+    {
+      "start_s": 7686,
+      "end_s": 7692.0,
+      "quality": 0.9643333333333333,
+      "speaker_anchor": false,
+      "similarity": 0.9394646883010864
+    },
+    {
+      "start_s": 7824,
+      "end_s": 7830.0,
+      "quality": 1.0523333333333333,
+      "speaker_anchor": false,
+      "similarity": 0.9518054723739624
+    },
+    {
+      "start_s": 7830,
+      "end_s": 7836.0,
+      "quality": 1.0523333333333333,
+      "speaker_anchor": false,
+      "similarity": 0.9473432302474976
+    },
+    {
+      "start_s": 7950,
+      "end_s": 7956.0,
+      "quality": 0.9483333333333333,
+      "speaker_anchor": false,
+      "similarity": 0.9402135610580444
+    },
+    {
+      "start_s": 8196,
+      "end_s": 8202.0,
+      "quality": 1.0896666666666666,
+      "speaker_anchor": false,
+      "similarity": 0.9552448987960815
+    },
+    {
+      "start_s": 8244,
+      "end_s": 8250.0,
+      "quality": 1.1242934703826903,
+      "speaker_anchor": false,
+      "similarity": 0.9453343152999878
+    },
+    {
+      "start_s": 8340,
+      "end_s": 8346.0,
+      "quality": 1.0043333333333333,
+      "speaker_anchor": false,
+      "similarity": 0.9480921030044556
+    },
+    {
+      "start_s": 8436,
+      "end_s": 8442.0,
+      "quality": 1.1003333333333334,
+      "speaker_anchor": false,
+      "similarity": 0.9484491944313049
+    },
+    {
+      "start_s": 8538,
+      "end_s": 8544.0,
+      "quality": 1.031,
+      "speaker_anchor": false,
+      "similarity": 0.9607858657836914
+    },
+    {
+      "start_s": 8616,
+      "end_s": 8622.0,
+      "quality": 1.0256666666666667,
+      "speaker_anchor": false,
+      "similarity": 0.9383052587509155
+    },
+    {
+      "start_s": 9054,
+      "end_s": 9060.0,
+      "quality": 0.9510000000000001,
+      "speaker_anchor": false,
+      "similarity": 0.9528243541717529
+    },
+    {
+      "start_s": 9150,
+      "end_s": 9156.0,
+      "quality": 0.9936666666666667,
+      "speaker_anchor": false,
+      "similarity": 0.9433398842811584
+    },
+    {
+      "start_s": 9168,
+      "end_s": 9174.0,
+      "quality": 0.9936666666666667,
+      "speaker_anchor": false,
+      "similarity": 0.9755593538284302
+    },
+    {
+      "start_s": 9276,
+      "end_s": 9282.0,
+      "quality": 1.0416666666666667,
+      "speaker_anchor": false,
+      "similarity": 0.9544715285301208
+    },
+    {
+      "start_s": 9312,
+      "end_s": 9318.0,
+      "quality": 1.015,
+      "speaker_anchor": false,
+      "similarity": 0.9751778244972229
+    },
+    {
+      "start_s": 9450,
+      "end_s": 9456.0,
+      "quality": 1.1224592363039654,
+      "speaker_anchor": false,
+      "similarity": 0.9527498483657837
+    },
+    {
+      "start_s": 9480,
+      "end_s": 9486.0,
+      "quality": 1.0467413352330526,
+      "speaker_anchor": false,
+      "similarity": 0.9326540231704712
+    },
+    {
+      "start_s": 9612,
+      "end_s": 9618.0,
+      "quality": 0.9430000000000001,
+      "speaker_anchor": false,
+      "similarity": 0.9531910419464111
+    },
+    {
+      "start_s": 9636,
+      "end_s": 9642.0,
+      "quality": 1.0523333333333333,
+      "speaker_anchor": false,
+      "similarity": 0.938751220703125
+    },
+    {
+      "start_s": 9726,
+      "end_s": 9732.0,
+      "quality": 0.935,
+      "speaker_anchor": false,
+      "similarity": 0.9562767744064331
+    },
+    {
+      "start_s": 9840,
+      "end_s": 9846.0,
+      "quality": 1.0605558466911316,
+      "speaker_anchor": false,
+      "similarity": 0.9609569907188416
+    },
+    {
+      "start_s": 9912,
+      "end_s": 9918.0,
+      "quality": 1.127,
+      "speaker_anchor": false,
+      "similarity": 0.9666018486022949
+    },
+    {
+      "start_s": 10110,
+      "end_s": 10116.0,
+      "quality": 1.0363333333333333,
+      "speaker_anchor": false,
+      "similarity": 0.9509971141815186
+    },
+    {
+      "start_s": 10590,
+      "end_s": 10596.0,
+      "quality": 1.115304491519928,
+      "speaker_anchor": false,
+      "similarity": 0.964239239692688
+    },
+    {
+      "start_s": 10620,
+      "end_s": 10626.0,
+      "quality": 1.0256666666666667,
+      "speaker_anchor": false,
+      "similarity": 0.9438241720199585
+    },
+    {
+      "start_s": 10698,
+      "end_s": 10704.0,
+      "quality": 1.0203333333333333,
+      "speaker_anchor": false,
+      "similarity": 0.9751414656639099
+    }
+  ],
+  "anchor_s": 7182,
+  "source_voice_seconds": 558.0,
+  "prompt": {
+    "file": "prompt.wav",
+    "text": "給自己去挖這個",
+    "start_s": 9168.848,
+    "end_s": 9170.807999999999
+  },
+  "cadence": {
+    "pitch_hz": [
+      96.9394868656509,
+      124.70509674634722,
+      175.80111540633416
+    ],
+    "voiced_pitch_frames": 33561,
+    "source_pause_samples": 265,
+    "within_phrase_s": 0.14,
+    "clause_s": 0.21,
+    "sentence_s": 0.36,
+    "paragraph_s": 0.5468000000000001,
+    "section_s": 0.7868,
+    "voiced_rms": 0.06853348761796951
+  },
+  "voice_floor": 0.8290339779853821
+}

@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bluemagpie-tts"
+version = "0.1.0"
+description = "BlueMagpie-TTS: Barbet as the Text-Semantic LM (TSLM) on top of VoxCPM2's AudioVAE / LocEnc / RALM / LocDiT acoustic stack."
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+license = { text = "Apache-2.0" }
+authors = [{ name = "OpenFormosa" }]
+dependencies = [
+    "torch>=2.1",
+    "transformers>=4.44",
+    "einops",
+    "pydantic>=2",
+    "numpy>=1.26,<2.4",
+    "tqdm",
+    "safetensors",
+    "librosa",
+    "huggingface_hub",
+    "barbet @ git+https://github.com/OpenFormosa/Barbet.git",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+# Apple-Silicon MLX acceleration (optional; core stays torch-only).
+mlx = ["mlx>=0.20"]
+# Voice cloning: extract a speaker centroid from reference audio (ECAPA-TDNN).
+clone = ["speechbrain"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+# Ship the vendored VoxCPM attribution files (Apache-2.0 LICENSE + provenance)
+# alongside the vendored code in built wheels/sdists.
+[tool.setuptools.package-data]
+"bluemagpie._vendor.voxcpm" = ["LICENSE", "PROVENANCE.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Skip a broken third-party plugin (hydra's antlr4/omegaconf grammar fails to
+# import in some envs); it is unrelated to this package's tests.
+addopts = "-p no:hydra_pytest"

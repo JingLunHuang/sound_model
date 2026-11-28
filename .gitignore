@@ -1,0 +1,28 @@
+# Python 虛擬環境與建置快取（不納入版本控制）
+venv/
+.venv/
+env/
+runtime/
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# 本機暫存與日誌
+logs/
+*.partial.json
+*.log
+
+# 內層 Git 目錄備份（保留本機，不納入版本控制）
+.git-upstream-backup/
+
+# 編輯器與作業系統
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
