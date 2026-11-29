@@ -38,3 +38,4 @@ outputs/
 bin/*.exe
 tts_test_denoised.wav
 tts_test.wav
+.prompt-backups/

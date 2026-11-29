@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import sys
 import re
+import json
 from pathlib import Path
 
 import numpy as np
@@ -46,6 +47,7 @@ def parse_args() -> argparse.Namespace:
         help="輸出 WAV 路徑（預設：專案根目錄的 output.wav）。",
     )
     parser.add_argument("--text-file", type=Path, help="讀取 UTF-8 文字檔（與直接文字擇一）。")
+    parser.add_argument("--prompt-profile", type=Path, help="使用此 profile.json 的原聲提示逐字稿及音檔。")
     parser.add_argument(
         "--model-dir",
         type=Path,
@@ -125,6 +127,20 @@ def main() -> int:
     voice_path = None if args.no_voice else args.voice.expanduser().resolve()
     require_model_files(model_dir)
     device = choose_device(args.device)
+    prompt_kwargs = {}
+    if args.prompt_profile:
+        profile_path = args.prompt_profile.resolve()
+        ref = json.loads(profile_path.read_text(encoding='utf-8-sig')).get('prompt')
+        if not isinstance(ref, dict) or not isinstance(ref.get('text'), str) or not ref['text'].strip() or not ref.get('file'):
+            raise ValueError('講者設定缺少原聲提示文字或音檔。')
+        prompt_audio = (profile_path.parent / ref['file']).resolve()
+        prompt_audio.relative_to(profile_path.parent)
+        if not prompt_audio.is_file():
+            raise FileNotFoundError(f'找不到原聲提示音檔：{prompt_audio}')
+        # Fail before loading the large model for pointers/corrupt audio files.
+        sf.info(prompt_audio)
+        prompt_kwargs = {'prompt_text': ref['text'], 'prompt_wav_path': str(prompt_audio)}
+        print(f'使用原聲提示：{profile_path}；逐字稿：{ref["text"]}', flush=True)
 
     print(f"[1/4] 載入 tokenizer：{model_dir}", flush=True)
     tokenizer = PreTrainedTokenizerFast(
@@ -159,6 +175,7 @@ def main() -> int:
                 speaker_centroid=speaker_centroid,
                 cfg_value=args.cfg,
                 inference_timesteps=args.steps,
+                **prompt_kwargs,
             )
             wave = audio.squeeze().detach().float().cpu().numpy()
             if wave.ndim != 1 or not wave.size or not np.isfinite(wave).all():

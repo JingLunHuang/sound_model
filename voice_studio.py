@@ -14,6 +14,7 @@ import uuid
 import winsound
 
 import mic_denoise
+from prompt_editor import PromptEditor
 
 ROOT = Path(__file__).resolve().parent
 
@@ -48,6 +49,7 @@ class VoiceStudio:
         self.tabs.add(denoise, text='  音訊降噪  ')
         self.denoiser = mic_denoise.gui(denoise)
         self.denoise_tab = denoise
+        self.tts_tab = tts
         tts.columnconfigure(0, weight=1)
         tts.rowconfigure(2, weight=2)
         tts.rowconfigure(7, weight=1)
@@ -67,6 +69,9 @@ class VoiceStudio:
         self.seed = tk.StringVar(value='42')
         self.device = tk.StringVar(value='cpu')
         self.voice = tk.BooleanVar(value=True)
+        profiles = sorted(p.parent.name for p in (ROOT / 'workflow/profiles').glob('*/profile.json'))
+        self.profile = tk.StringVar(value='Agent主講者' if 'Agent主講者' in profiles else (profiles[0] if profiles else ''))
+        self.use_prompt = tk.BooleanVar(value=False)
         self.autoplay = tk.BooleanVar(value=True)
         for col, (label, var, lo, hi, inc) in enumerate([
             ('引導強度 CFG', self.cfg, 1, 5, .1), ('取樣步數', self.steps, 1, 50, 1), ('隨機種子', self.seed, 0, 2147483647, 1)]):
@@ -74,9 +79,12 @@ class VoiceStudio:
             ttk.Spinbox(settings, textvariable=var, from_=lo, to=hi, increment=inc, width=15).grid(row=1, column=col, padx=8, pady=6)
         ttk.Label(settings, text='推論裝置').grid(row=0, column=3, sticky='w', padx=8)
         ttk.Combobox(settings, textvariable=self.device, values=['cpu', 'cuda', 'auto'], state='readonly', width=12).grid(row=1, column=3, padx=8)
-        ttk.Checkbutton(settings, text='使用 Agent主講者 聲線', variable=self.voice).grid(row=2, column=0, columnspan=2, sticky='w', padx=8)
+        ttk.Checkbutton(settings, text='使用所選講者聲線', variable=self.voice).grid(row=2, column=0, columnspan=2, sticky='w', padx=8)
         ttk.Checkbutton(settings, text='完成後自動播放', variable=self.autoplay).grid(row=2, column=2, columnspan=2, sticky='w')
         ttk.Label(settings, text='預設使用 CPU；CUDA 需要相容的 PyTorch 與足夠顯存。載入與生成可能需要數分鐘。').grid(row=3, column=0, columnspan=4, sticky='w', padx=8, pady=(8, 0))
+        ttk.Label(settings, text='講者設定').grid(row=4, column=0, sticky='w', padx=8, pady=6)
+        ttk.Combobox(settings, textvariable=self.profile, values=profiles, state='readonly', width=16).grid(row=4, column=1)
+        ttk.Checkbutton(settings, text='使用原聲提示（逐字稿＋音檔）', variable=self.use_prompt).grid(row=4, column=2, columnspan=2, sticky='w')
         actions = ttk.Frame(tts)
         actions.grid(row=4, column=0, sticky='ew')
         self.generate_button = ttk.Button(actions, text='產生語音', style='Accent.TButton', command=self.generate)
@@ -96,12 +104,24 @@ class VoiceStudio:
         self.log = ScrolledText(tts, height=8, wrap='word', state='disabled', font=('Consolas', 10))
         self.log.grid(row=7, column=0, sticky='nsew')
         ttk.Label(tts, text='輸出保存在專案 outputs 資料夾；每次生成使用獨立檔名。').grid(row=8, column=0, sticky='w', pady=(8, 0))
+        prompts = ttk.Frame(self.tabs)
+        self.tabs.add(prompts, text='  提示詞／講稿  ')
+        self.prompt_editor = PromptEditor(prompts, ROOT, self.use_text)
         root.protocol('WM_DELETE_WINDOW', self.close)
         root.after(150, self.poll)
 
     def example(self):
+        try:
+            value = (ROOT / 'prompts/test_text.txt').read_text(encoding='utf-8-sig')
+            self.text.delete('1.0', 'end')
+            self.text.insert('1.0', value.strip())
+        except Exception as exc:
+            messagebox.showerror('讀取測試文字失敗', str(exc))
+
+    def use_text(self, value):
         self.text.delete('1.0', 'end')
-        self.text.insert('1.0', '你好，這是文字轉語音的實際測試。')
+        self.text.insert('1.0', value)
+        self.tabs.select(self.tts_tab)
 
     def import_text(self):
         path = filedialog.askopenfilename(filetypes=[('文字檔', '*.txt *.md'), ('所有檔案', '*.*')])
@@ -119,6 +139,9 @@ class VoiceStudio:
     def generate(self):
         if self.busy:
             return
+        if self.prompt_editor.dirty():
+            messagebox.showinfo('提示詞尚未儲存', '請先儲存或重新載入提示詞頁的修改，再生成語音。')
+            return
         try:
             value = self.text.get('1.0', 'end').strip()
             if not 1 <= len(value) <= 500:
@@ -134,6 +157,13 @@ class VoiceStudio:
             cmd = [sys.executable, '-u', str(ROOT / 'text_to_speech.py'), '--text-file', str(script), '--output', str(target), '--device', self.device.get(), '--cfg', str(cfg), '--steps', str(steps), '--seed', str(seed)]
             if not self.voice.get():
                 cmd.append('--no-voice')
+            if self.voice.get() or self.use_prompt.get():
+                profile_dir = ROOT / 'workflow/profiles' / self.profile.get()
+                if not self.profile.get() or not (profile_dir / 'profile.json').is_file():
+                    raise ValueError('請選擇有效講者設定。')
+                cmd += ['--voice', str(profile_dir / 'speaker_centroid.pt')]
+                if self.use_prompt.get():
+                    cmd += ['--prompt-profile', str(profile_dir / 'profile.json')]
         except Exception as exc:
             messagebox.showerror('參數錯誤', str(exc))
             return
@@ -239,6 +269,8 @@ class VoiceStudio:
         self.root.after(150, self.poll)
 
     def close(self):
+        if not self.closing and not self.prompt_editor.allow_discard():
+            return
         self.closing = True
         if self.busy:
             self.cancel()
