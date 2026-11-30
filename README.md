@@ -50,6 +50,29 @@
 
 詳細操作見 [workflow/README.md](workflow/README.md)、[調校指南](workflow/調校指南.md)、[架構與選型](workflow/架構與選型.md)。
 
+## Voice Studio 桌面 UI
+
+雙擊根目錄的 `VoiceStudio.cmd` 開啟。使用專案 `.venv`，不需瀏覽器或 API。
+
+第一次使用桌面 UI，請先依上方步驟準備模型，再於專案根目錄建立環境：
+
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e .\BlueMagpie-TTS soundfile
+.\VoiceStudio.cmd
+```
+
+桌面 UI 使用 Windows 與 Python 內建 Tkinter。降噪另需 FFmpeg 和 ffprobe，請自行安裝到 PATH，或把兩個執行檔放入專案 `bin/`；PR 不包含執行檔。只用降噪時，也可執行 `py mic_denoise.py`。
+
+- **文字轉語音**：貼上文字或匯入 UTF-8 TXT / Markdown；可調整 CFG、取樣步數、種子、推論裝置與講者聲線。內建測試文字。單次上限 500 字，自動按標點切分，超過 80 字再分段。
+- **結果**：完成後可播放、另存 WAV，或按「送到降噪」。每次工作存於 `outputs/時間_識別碼/`，內含 `input.txt`、`generation.log` 與成功生成的 `speech.wav`。
+- **音訊降噪**：整合 `mic_denoise.py`，選擇既有錄音／影片，調整降噪強度、噪音底限、低切與自動追蹤，支援原音及降噪試聽、輸出與取消。這個頁籤處理檔案，沒有即時麥克風錄音功能。
+- **提示詞／講稿**：編輯 `prompts/test_text.txt`、各講者 `profile.json` 的 `prompt.text`，以及 `workflow/講稿/` 下的 TXT／Markdown。可儲存、重新載入、還原上次儲存或將講稿帶入生成文字。儲存前備份位於 `.prompt-backups/`；若原檔被其他程式修改，需重新載入，避免覆寫。
+- **原聲提示生效方式**：在生成頁選擇講者，勾選「使用原聲提示」。程式會把儲存的 `prompt.text` 及其音檔一同傳入模型；獨立工作流亦會在下次載入講者時讀取新值。逐字稿必須對應原聲音檔，不能當作自由語氣指令使用。專案沒有通用 system prompt。沒有原聲提示的講者需先透過工作流建立提示。
+- **效能**：本機預設 CPU。每次生成會重新載入模型；載入可能需數分鐘，可取消。GTX 1050 2 GB 顯存不足以載入此模型。
+
+FFmpeg 與 ffprobe 放在 `bin/`，也可使用 PATH 中的版本。`mic_denoise.py` 仍可獨立執行。
+
 ## CI
 
 GitHub Actions（`.github/workflows/ci.yml`）在每次 push／PR 執行：

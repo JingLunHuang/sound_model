@@ -52,3 +52,6 @@ jobs:
 
       - name: Run workflow smoke tests
         run: pytest workflow/tests -q -p no:cacheprovider -o addopts=""
+
+      - name: Run prompt editor tests
+        run: pytest tests/test_prompt_editor.py -q -p no:cacheprovider -o addopts=""
